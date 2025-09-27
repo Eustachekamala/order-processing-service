@@ -13,7 +13,6 @@ public class OrderScheduler {
     @Autowired
     OrderRepository orderRepository;
 
-    @Scheduled(initialDelay = 10000, fixedDelay = 5000)
     public void processPendingOrders(){
         System.out.println("Processing Orders...");
         List<Order> orders = orderRepository.findByStatus("PENDING");
